@@ -1024,7 +1024,7 @@ Rcpp::List HVAR_cvaux_loop_cpp(const arma::mat & Y, const arma::mat& Z, const ar
   int g = gamm.size();
   arma::colvec gamm2_vec;
   if (gamm2.isNotNull()) {
-    Rcpp::NumericVector g2_r(gamm2);
+    Rcpp::NumericVector g2_r(gamm2.get());
     gamm2_vec = Rcpp::as<arma::colvec>(g2_r);
   }
   if (estim == 5 && static_cast<int>(gamm2_vec.n_elem) != g) {
